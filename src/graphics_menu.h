@@ -57,7 +57,7 @@ class FpsCounterDialog final : public rex::ui::ImGuiDialog {
   std::vector<netplay::online::PeerInfo> peers_;  // refreshed with the FPS
 };
 
-// Settings window (F6) with Graphics, Controls, Online and Saves tabs. Changes apply to
+// Settings window (F6) with Graphics, Controls, Online, Saves and Cheats tabs. Changes apply to
 // the running session where possible; "Save" writes them to harmonyrecomp.toml.
 class GraphicsMenuDialog final : public rex::ui::ImGuiDialog {
  public:
@@ -71,6 +71,7 @@ class GraphicsMenuDialog final : public rex::ui::ImGuiDialog {
  private:
   void DrawGraphics();
   void DrawSaves();
+  void DrawCheats();
 
   std::filesystem::path config_path_;
   ToggleFps toggle_fps_;
