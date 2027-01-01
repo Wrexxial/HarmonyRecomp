@@ -29,3 +29,13 @@ __pycache__/
 .idea/
 generated/dlc_packages.txt
 generated/dlc_skipped.txt
+
+# Compiled game and game code, wherever they end up (the exe and the DLLs contain
+# Konami's code). .gitignore does not cover files attached to a GitHub release by hand.
+*.exe
+*.exe.*
+*.dll
+*.map
+*.xex
+*.xexp
+*.dllp

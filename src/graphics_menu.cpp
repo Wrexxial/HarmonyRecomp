@@ -2,6 +2,7 @@
 
 #include "graphics_menu.h"
 
+#include "cheats.h"
 #include "netplay/online.h"
 #include "saves.h"
 
@@ -262,6 +263,10 @@ void GraphicsMenuDialog::OnDraw(ImGuiIO& io) {
       DrawSaves();
       ImGui::EndTabItem();
     }
+    if (ImGui::BeginTabItem("Cheats")) {
+      DrawCheats();
+      ImGui::EndTabItem();
+    }
     ImGui::EndTabBar();
   }
 
@@ -299,6 +304,24 @@ void GraphicsMenuDialog::DrawSaves() {
       "To restore a backup, quit the game and copy the backup's contents back into the folder "
       "above.");
   ImGui::PopTextWrapPos();
+}
+
+// The cheats themselves: src/cheats.cpp.
+void GraphicsMenuDialog::DrawCheats() {
+  ImGui::TextDisabled("Applies immediately");
+  bool hp = GetBool("cheat_infinite_hp");
+  if (ImGui::Checkbox("Infinite HP", &hp)) SetBool("cheat_infinite_hp", hp);
+  bool mp = GetBool("cheat_infinite_mp");
+  if (ImGui::Checkbox("Infinite MP", &mp)) SetBool("cheat_infinite_mp", mp);
+  const auto gold = Gold();
+  ImGui::BeginDisabled(!gold);
+  if (ImGui::Button("+100,000 gold")) AddGold();
+  ImGui::EndDisabled();
+  if (gold) {
+    ImGui::SameLine();
+    ImGui::Text("You have %u", *gold);
+  }
+  ImGui::TextDisabled("Off in online sessions. Needs title update 2.");
 }
 
 void GraphicsMenuDialog::DrawGraphics() {

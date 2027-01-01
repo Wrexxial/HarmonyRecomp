@@ -26,6 +26,7 @@ Questions, help and news: **[Discord server](https://discord.gg/PEYdJ72aH)**
   - Controls: controller button remapping, keyboard/mouse key bindings
   - Online: co-op on/off, room codes, ping per player
   - Saves: open the save folder, one-click backup
+  - Cheats: infinite HP, infinite MP, +100,000 gold (not in online sessions; needs title update 2)
 - FPS counter with each online player's ping (F2)
 - **Online co-op without Xbox Live**: up to six players over LAN or a virtual LAN (Radmin VPN, ZeroTier, Tailscale)
 - **DLC support**: all characters and stage packs, from your own DLC packages and title update 2 (see [DLC](#dlc))
@@ -116,7 +117,7 @@ Settings live in `harmonyrecomp.toml` next to the exe (copied there on the first
 | F2 | FPS counter |
 | F3 | SDK debug overlay (frame times) |
 | F4 | All SDK runtime settings |
-| F6 | Settings menu: graphics, controls, online, saves ("Save" writes `harmonyrecomp.toml`); its title shows your HarmonyRecomp version |
+| F6 | Settings menu: graphics, controls, online, saves, cheats ("Save" writes `harmonyrecomp.toml`); its title shows your HarmonyRecomp version |
 | F11 | Borderless fullscreen on/off (remembered, like the window size) |
 | F7 | Frame rate limit 30 / 60 FPS (for speedruns: glitches that need the console's frame drops) |
 | `^` | Log console |
